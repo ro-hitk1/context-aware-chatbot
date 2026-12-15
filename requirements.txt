@@ -1,0 +1,11 @@
+
+langgraph
+langchain
+langchain-openai
+langgraph-checkpoint-sqlite
+langchain-community
+streamlit
+python-dotenv
+tiktoken
+pydantic
+pytest
