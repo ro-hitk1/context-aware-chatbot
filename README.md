@@ -143,8 +143,8 @@ context-aware-langgraph-chatbot/
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repository-url>
-cd context-aware-langgraph-chatbot
+git clone https://github.com/ro-hitk1/context-aware-chatbot
+cd context-aware-chatbot
 ```
 
 ### 2. Create a virtual environment
