@@ -1,3 +1,4 @@
+
 from langchain_core.messages import HumanMessage, AIMessage
 
 from graph.nodes import context_manager
@@ -6,11 +7,9 @@ from graph.nodes import context_manager
 def configure_test_settings(monkeypatch):
     """Configure small context limits for predictable tests."""
 
-    from config.settings import settings
-
-    monkeypatch.setattr(settings, "RECENT_MESSAGE_COUNT", 2)
-    monkeypatch.setattr(settings, "MAX_CONTEXT_TOKENS", 100)
-    monkeypatch.setattr(settings, "SUMMARIZATION_THRESHOLD", 0.7)
+    monkeypatch.setattr(context_manager, "RECENT_MESSAGE_COUNT", 2)
+    monkeypatch.setattr(context_manager, "MAX_CONTEXT_TOKENS", 100)
+    monkeypatch.setattr(context_manager, "SUMMARIZATION_THRESHOLD", 0.7)
 
 
 def create_messages(count):

@@ -1,6 +1,8 @@
+
 import pytest
 
 from database.schema import initialize_schema
+from database import connection as db_connection
 from database.memory_repository import (
     insert_memory,
     fetch_memories,
@@ -13,14 +15,12 @@ from database.memory_repository import (
 def test_database(tmp_path, monkeypatch):
     """Use a temporary SQLite database for testing."""
 
-    from config.settings import settings
-
     test_db_path = tmp_path / "test_memory.db"
 
     monkeypatch.setattr(
-        settings,
+        db_connection,
         "DATABASE_PATH",
-        str(test_db_path)
+        str(test_db_path),
     )
 
     initialize_schema()

@@ -1,14 +1,14 @@
 
 import tiktoken
 
-from config.settings import settings
+from config.settings import GROQ_MODEL
 
 
 def get_token_encoder():
     """Return a tokenizer for the configured model."""
 
     try:
-        return tiktoken.encoding_for_model(settings.GROQ_MODEL)
+        return tiktoken.encoding_for_model(GROQ_MODEL)
     except KeyError:
         return tiktoken.get_encoding("cl100k_base")
 

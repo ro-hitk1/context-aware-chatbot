@@ -1,9 +1,10 @@
+
 from langchain_core.messages import (
     SystemMessage,
     HumanMessage,
 )
 
-from config.settings import settings
+from config.settings import RECENT_MESSAGE_COUNT
 
 
 def build_context(
@@ -16,25 +17,25 @@ def build_context(
 
     long_term_memories = long_term_memories or []
 
-    # Find the latest user message
+    # Find the latest user message.
     latest_user_index = next(
         (
             index
             for index in range(len(messages) - 1, -1, -1)
             if isinstance(messages[index], HumanMessage)
         ),
-        None
+        None,
     )
 
     if latest_user_index is None:
         return []
 
-    # Separate earlier messages from the current user question
+    # Separate earlier messages from the current user question.
     previous_messages = messages[:latest_user_index]
     current_question = messages[latest_user_index]
 
-    # Keep only recent conversation history
-    recent_messages = previous_messages[-settings.RECENT_MESSAGE_COUNT:]
+    # Keep only recent conversation history.
+    recent_messages = previous_messages[-RECENT_MESSAGE_COUNT:]
 
     context = []
 
@@ -64,7 +65,7 @@ def build_context(
 
     context.extend(recent_messages)
 
-    # Use the resolved question if available
+    # Use the resolved question if available.
     context.append(
         HumanMessage(
             content=standalone_question or current_question.content

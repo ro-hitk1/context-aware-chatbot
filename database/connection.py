@@ -1,23 +1,25 @@
+
 import sqlite3
 from pathlib import Path
 from contextlib import contextmanager
 
-from config.settings import settings
+from config.settings import DATABASE_PATH
 
 
 def get_database_path():
     """Return the configured SQLite database path."""
 
-    return Path(settings.DATABASE_PATH)
+    return Path(DATABASE_PATH)
 
 
 def initialize_database_directory():
     """Create the database directory if necessary."""
 
     database_path = get_database_path()
+
     database_path.parent.mkdir(
         parents=True,
-        exist_ok=True
+        exist_ok=True,
     )
 
 
@@ -29,7 +31,7 @@ def get_db_connection():
 
     connection = sqlite3.connect(
         str(get_database_path()),
-        timeout=30
+        timeout=30,
     )
 
     connection.row_factory = sqlite3.Row

@@ -2,34 +2,43 @@
 import os
 from dotenv import load_dotenv
 
+# Load environment variables from .env
 load_dotenv()
 
+# ==============================
+# GROQ CONFIGURATION
+# ==============================
 
-class Settings:
-    """Centralized application configuration."""
-
-    GROQ_API_KEY: str = os.getenv("GROQ_API_KEY", "")
-
-    GROQ_MODEL: str = os.getenv(
-        "GROQ_MODEL",
-        "openai/gpt-oss-120b"
-    )
-
-    DATABASE_PATH: str = os.getenv(
-        "DATABASE_PATH",
-        "data/conversations.db"
-    )
-
-    RECENT_MESSAGE_COUNT: int = 15
-
-    MAX_CONTEXT_TOKENS: int = 8000
-
-    SUMMARIZATION_THRESHOLD: float = 0.70
-
-    MEMORY_RETRIEVAL_LIMIT: int = 5
-
-    TEMPERATURE: float = 0.2
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 
 
-settings = Settings()
+# ==============================
+# TAVILY WEB RESEARCH
+# ==============================
 
+TAVILY_API_KEY = os.getenv("TAVILY_API_KEY")
+
+# Enable web research only when an API key is available
+TAVILY_ENABLED = bool(TAVILY_API_KEY)
+
+
+# ==============================
+# DATABASE CONFIGURATION
+# ==============================
+
+DATABASE_PATH = os.getenv(
+    "DATABASE_PATH",
+    "data/conversations.db"
+)
+
+
+# ==============================
+# EXISTING CONTEXT CONFIGURATION
+# ==============================
+
+RECENT_MESSAGE_COUNT = 15
+MAX_CONTEXT_TOKENS = 8000
+SUMMARIZATION_THRESHOLD = 0.70
+MEMORY_RETRIEVAL_LIMIT = 5
+TEMPERATURE = 0.2

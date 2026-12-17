@@ -1,6 +1,7 @@
+
 from langchain_core.messages import HumanMessage
 
-from config.settings import settings
+from config.settings import MEMORY_RETRIEVAL_LIMIT
 from memory.memory_retriever import retrieve_relevant_memories
 
 
@@ -15,7 +16,7 @@ def retrieve_memories(state, config):
             for message in reversed(messages)
             if isinstance(message, HumanMessage)
         ),
-        ""
+        "",
     )
 
     if not current_query:
@@ -30,7 +31,7 @@ def retrieve_memories(state, config):
     memories = retrieve_relevant_memories(
         query=str(current_query),
         user_id=user_id,
-        limit=settings.MEMORY_RETRIEVAL_LIMIT
+        limit=MEMORY_RETRIEVAL_LIMIT,
     )
 
     return {
